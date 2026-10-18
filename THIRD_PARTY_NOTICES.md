@@ -54,15 +54,21 @@ The individual license texts are provided at the end of this document.
 ### OmniSharp LanguageServer Protocol (MIT)
 
 - **Copyright** OmniSharp and contributors © 2018
+- **Source license copyright:** (c) .NET Foundation and Contributors. All Rights Reserved.
 - **License:** MIT
 - **Home:** <https://github.com/OmniSharp/csharp-language-server-protocol>
 - **Author:** David Driscoll
-- **Packages used (all v0.19.9):**
+- **Packages used (v0.19.9):**
   - `OmniSharp.Extensions.LanguageServer`
   - `OmniSharp.Extensions.LanguageServer.Shared`
   - `OmniSharp.Extensions.LanguageProtocol`
-  - `OmniSharp.Extensions.JsonRpc`
   - `OmniSharp.Extensions.JsonRpc.Generators`
+- **Modified component:** `OmniSharp.Extensions.JsonRpc` 0.19.10-gppl.1,
+  locally built from upstream 0.19.9, commit
+  `445179ac1e5774c5e10433cb7066129b7d0cde29`.
+- **Modification:** Request completion is delivered to late subscribers and
+  synchronized with disposal to prevent completed JSON-RPC requests from being
+  retained. This is a GPPL IDE patch, not an upstream OmniSharp release.
 
 ### Serilog (Apache-2.0)
 

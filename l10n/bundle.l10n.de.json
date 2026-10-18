@@ -1,5 +1,4 @@
 {
-  "SolidCAM GPPL: language server not found at {0}. Please build the server.": "SolidCAM GPPL: Sprachserver nicht gefunden unter {0}. Bitte erstellen Sie den Server.",
   "Log file not found: {0}": "Log-Datei nicht gefunden: {0}",
   "Failed to open log file: {0}": "Log-Datei konnte nicht geöffnet werden: {0}",
   "Enter your PRO license serial number": "PRO-Lizenz-Seriennummer eingeben",
@@ -63,5 +62,12 @@
   "Documentation checked. Parameter descriptions absent from the signature were kept for manual review: {0}.": "Dokumentation geprüft. Beschreibungen von Parametern, die in der Signatur fehlen, wurden zur manuellen Prüfung beibehalten: {0}.",
   "Procedure documentation is already up to date.": "Die Prozedurdokumentation ist bereits aktuell.",
   "Procedure documentation synchronized. Added parameter tags: {0}.": "Prozedurdokumentation synchronisiert. Hinzugefügte Parametertags: {0}.",
-  "Could not synchronize documentation. Check that the GPPL language server is running and try again.": "Die Dokumentation konnte nicht synchronisiert werden. Prüfen Sie, ob der GPPL-Sprachserver läuft, und versuchen Sie es erneut."
+  "Could not synchronize documentation. Check that the GPPL language server is running and try again.": "Die Dokumentation konnte nicht synchronisiert werden. Prüfen Sie, ob der GPPL-Sprachserver läuft, und versuchen Sie es erneut.",
+  "SolidCAM GPPL: language server not found at {0}. Build or reinstall the extension.": "SolidCAM GPPL: Sprachserver unter {0} nicht gefunden. Erstellen oder installieren Sie die Erweiterung erneut.",
+  "SolidCAM GPPL: initialization failed. See the Output channel for details.": "SolidCAM GPPL: Initialisierung fehlgeschlagen. Einzelheiten finden Sie im Ausgabekanal.",
+  "Show Output": "Ausgabe anzeigen",
+  "Open Encoding Settings": "Kodierungseinstellungen öffnen",
+  "SolidCAM GPPL: could not synchronize file encoding. Check your settings and the Output channel.": "SolidCAM GPPL: Die Dateikodierung konnte nicht synchronisiert werden. Prüfen Sie die Einstellungen und den Ausgabekanal.",
+  "SolidCAM GPPL: the project overrides gppl.encoding. Change the project setting manually; user settings were not changed.": "SolidCAM GPPL: Das Projekt überschreibt gppl.encoding. Ändern Sie die Projekteinstellung manuell; die Benutzereinstellungen wurden nicht geändert.",
+  "SolidCAM GPPL: file encoding does not match the language server ({0}). Review gppl.encoding and language-specific files.encoding in User, Workspace and Folder settings.": "SolidCAM GPPL: Die Dateikodierung stimmt nicht mit dem Sprachserver ({0}) überein. Prüfen Sie gppl.encoding und die sprachspezifische Einstellung files.encoding in den Benutzer-, Arbeitsbereichs- und Ordnereinstellungen."
 }

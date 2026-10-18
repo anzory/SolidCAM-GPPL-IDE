@@ -75,6 +75,8 @@ The command updates an existing adjacent `;;;` block. To create one, type `;;;` 
 
 The default is **Windows-1252**. For Cyrillic postprocessors, configure **Windows-1251** for both `gppl.encoding` and VS Code's GPPL file encoding. If text opens incorrectly, use **Reopen with Encoding** before saving. See the [encoding guide](https://gppl-ide.ru/docs/encoding/) for settings and the difference between reopening and converting a file.
 
+The extension synchronizes the User GPPL file encoding when the project does not override `gppl.encoding`. Workspace and Folder settings are preserved. If an override conflicts with the language server's encoding, a warning opens the relevant settings; adjust the conflicting values manually. The server uses one encoding per VS Code window, so different Folder encodings in a multi-root workspace require separate windows or matching settings. Changing a setting does not reopen or convert an already open document.
+
 ## Help and release notes
 
 - [Settings](https://gppl-ide.ru/docs/settings/) and [troubleshooting](https://gppl-ide.ru/docs/troubleshooting/)

@@ -2,6 +2,22 @@
 
 ## [Unreleased]
 
+## [1.7.1] — 2026-10-18
+
+### Fixed
+
+- **Completed language-server requests no longer accumulate in memory.** This fixes a memory leak during extended editing sessions in Community and PRO.
+- **Diagnostics stay current when encoding settings change.** A delayed response can no longer replace a newer result for the same document.
+
+- **Code folding handles names such as `while_count` correctly.** Incomplete blocks also stop at procedure boundaries instead of extending into the next procedure.
+- **Selective completion uses less memory in large files.** Formatting files with syntax errors also allocates less memory.
+- **Parsing large files allocates less memory.** The lexer avoids copying the entire document, and symbol analysis creates fewer temporary collections.
+- **Unsupported encoding settings are ignored.** The last valid Windows-1251 or Windows-1252 setting is retained, and invalid rename input is no longer written to server logs.
+
+- **VMID changes refresh the editor automatically.** Creating, changing or deleting the machine file updates diagnostics, hover and completion without editing the postprocessor. Unsaved GPPL changes are preserved.
+- **Initialization failures now explain where to find details.** An error notification opens the Output channel, including failures before the language server creates a log.
+- **Encoding synchronization preserves project settings.** Workspace and Folder settings are no longer copied into User settings. Conflicting encodings produce a warning with access to the relevant settings.
+
 ## [1.7.0] — 2026-10-13
 
 ### Added
