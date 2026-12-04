@@ -1,4 +1,8 @@
 {
+  "Reopen This File with Windows-1251": "Переоткрыть этот файл в Windows-1251",
+  "Copy Edits to a New Tab": "Скопировать правки в новую вкладку",
+  "This file has unsaved edits. Keep a copy of your edits before reopening the file from disk.": "В файле есть несохранённые правки. Скопируйте их перед повторным открытием файла с диска.",
+  "Choose Reopen with Encoding, then Cyrillic (Windows 1251).": "Выберите «Открыть повторно в кодировке» (Reopen with Encoding), затем «Кириллица (Windows 1251)».",
   "Log file not found: {0}": "Файл логов не найден: {0}",
   "Failed to open log file: {0}": "Не удалось открыть файл логов: {0}",
   "Enter your PRO license serial number": "Введите серийный номер PRO-лицензии",

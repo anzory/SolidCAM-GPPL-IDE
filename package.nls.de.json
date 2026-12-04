@@ -1,4 +1,7 @@
 {
+  "command.reopenWindows1251.title": "Diese Datei mit Windows-1251 erneut öffnen",
+  "configuration.diagnostics.builtinArgumentType": "PRO: Schweregrad von GPPL4002 für Zeichenfolgenliterale und aufgelöste skalare Zeichenfolgenvariablen, die direkt an get_axis_name übergeben werden. Numerische/logische Konvertierungen, geklammerte Argumente und andere Funktionen werden nicht geprüft.",
+  "configuration.diagnostics.builtinArgumentCount": "PRO: Schweregrad von GPPL4001 für die dokumentierte Anzahl der Argumente von get_axis_name und get_axis_value_in_lable. Bei Syntaxfehlern im Dokument wird die Prüfung übersprungen. Argumenttypen werden nicht geprüft.",
   "displayName": "Postprocessor IDE for SolidCAM",
   "description": "Umfassende SolidCAM-GPPL-Sprachunterstützung für VSCode: Syntaxhervorhebung, Formatierung, Autovervollständigung, Code Lens, Codeausschnitte und vieles mehr. Schreiben Sie Ihren Postprozessor für SolidCAM wie ein Profi.",
   "configuration.title": "GPPL",

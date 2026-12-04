@@ -49,6 +49,7 @@ The individual license texts are provided at the end of this document.
 - **License:** BSD-3-Clause
 - **Home:** <https://github.com/antlr/antlr4>
 - **Package:** `Antlr4.Runtime.Standard` 4.13.1
+- **Integration:** The generated parser is supplied by the private `SolidCAM.GPPL.Language` 1.2.1 package; the ANTLR runtime license remains unchanged.
 - **Authors:** Eric Vergnaud, Terence Parr, Sam Harwell
 
 ### OmniSharp LanguageServer Protocol (MIT)
@@ -151,7 +152,7 @@ The individual license texts are provided at the end of this document.
 The following packages are used during the build process and are **not**
 included in the distributed VSIX. Listed here for transparency only.
 
-- **ANTLR 4 Build Tasks** (`Antlr4BuildTasks` 12.8.0, MIT, © Ken Domino)
+- **ANTLR 4 Build Tasks** (used when building the separate GPPL core, not the IDE consumer) (`Antlr4BuildTasks` 12.8.0, MIT, © Ken Domino)
   — generates parser/lexer from `GPPL.g4` at build time.
 - **esbuild** (MIT, © Evan Wallace) — bundles the TypeScript client.
 - **TypeScript** (Apache-2.0, © Microsoft) — compiler.

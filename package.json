@@ -2,7 +2,7 @@
   "name": "vscode-gppl-ide",
   "displayName": "%displayName%",
   "description": "%description%",
-  "version": "1.7.1",
+  "version": "1.8.0",
   "publisher": "anzory",
   "author": {
     "name": "Andrey Zorin"
@@ -100,6 +100,32 @@
           ],
           "default": "off",
           "description": "%configuration.trace.description%"
+        },
+        "gppl.diagnostics.builtinArgumentCount": {
+          "type": "string",
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "information",
+            "hint"
+          ],
+          "default": "warning",
+          "scope": "window",
+          "description": "%configuration.diagnostics.builtinArgumentCount%"
+        },
+        "gppl.diagnostics.builtinArgumentType": {
+          "type": "string",
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "information",
+            "hint"
+          ],
+          "default": "warning",
+          "scope": "window",
+          "description": "%configuration.diagnostics.builtinArgumentType%"
         },
         "gppl.encoding": {
           "type": "string",
@@ -218,8 +244,11 @@
           "string.format": [
             "string.quoted.single.gppl"
           ],
-          "operator.comparison": [
-            "keyword.operator.comparison.word.gppl"
+          "keyword.comparison": [
+            "keyword.control.comparison.gppl"
+          ],
+          "keyword.logical": [
+            "keyword.control.logical.gppl"
           ],
           "operator.logical": [
             "keyword.operator.logical.gppl"
@@ -283,8 +312,11 @@
           "string.format": [
             "string.quoted.single.gppl"
           ],
-          "operator.comparison": [
-            "keyword.operator.comparison.word.gppl"
+          "keyword.comparison": [
+            "keyword.control.comparison.gppl"
+          ],
+          "keyword.logical": [
+            "keyword.control.logical.gppl"
           ],
           "operator.logical": [
             "keyword.operator.logical.gppl"
@@ -317,6 +349,12 @@
       }
     ],
     "commands": [
+      {
+        "command": "solidcam-gppl.reopenWindows1251",
+        "title": "%command.reopenWindows1251.title%",
+        "category": "SolidCAM GPPL",
+        "enablement": "resourceScheme == file && (editorLangId == gppl || editorLangId == gpp)"
+      },
       {
         "command": "solidcam-gppl.synchronizeDocumentation",
         "title": "%command.synchronizeDocumentation.title%",
@@ -360,6 +398,10 @@
     },
     "menus": {
       "commandPalette": [
+        {
+          "command": "solidcam-gppl.reopenWindows1251",
+          "when": "resourceScheme == file && (editorLangId == gppl || editorLangId == gpp)"
+        },
         {
           "command": "solidcam-gppl.synchronizeDocumentation",
           "when": "resourceScheme == file && (editorLangId == gppl || editorLangId == gpp)"

@@ -1,4 +1,8 @@
 {
+  "Reopen This File with Windows-1251": "Diese Datei mit Windows-1251 erneut öffnen",
+  "Copy Edits to a New Tab": "Änderungen in einen neuen Tab kopieren",
+  "This file has unsaved edits. Keep a copy of your edits before reopening the file from disk.": "Die Datei enthält ungespeicherte Änderungen. Kopieren Sie die Änderungen, bevor Sie die Datei erneut vom Datenträger öffnen.",
+  "Choose Reopen with Encoding, then Cyrillic (Windows 1251).": "Wählen Sie „Mit Codierung erneut öffnen“ und anschließend „Kyrillisch (Windows 1251)“.",
   "Log file not found: {0}": "Log-Datei nicht gefunden: {0}",
   "Failed to open log file: {0}": "Log-Datei konnte nicht geöffnet werden: {0}",
   "Enter your PRO license serial number": "PRO-Lizenz-Seriennummer eingeben",

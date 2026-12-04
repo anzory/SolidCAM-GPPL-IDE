@@ -1,4 +1,7 @@
 {
+  "command.reopenWindows1251.title": "Reopen This File with Windows-1251",
+  "configuration.diagnostics.builtinArgumentType": "PRO: severity of GPPL4002 for string literals and resolved scalar string variables passed directly to get_axis_name. Numeric/logical conversions, parenthesized arguments and other functions are not checked.",
+  "configuration.diagnostics.builtinArgumentCount": "PRO: severity of GPPL4001 for the documented argument counts of get_axis_name and get_axis_value_in_lable. Skipped while the document has syntax errors. Does not check argument types.",
   "displayName": "Postprocessor IDE for SolidCAM",
   "description": "Full SolidCAM GPPL language support for VSCode: highlighting, formatting, autocomplete, code lens, code snippets and more. Write your postprocessor for SolidCAM like a pro.",
   "configuration.title": "GPPL",

@@ -2,6 +2,23 @@
 
 ## [Unreleased]
 
+## [1.8.0] — 2026-12-04
+
+### Added
+
+- **Reopen the current GPPL file with Windows-1251** from the Command Palette or the Quick Fix on a line with garbled text. Unsaved edits can be copied to a new tab. VS Code versions before 1.100 use the built-in encoding picker.
+
+### Fixed
+
+- **Word operators now follow your theme's keyword color.** `and`, `or`, `not`, `eq`, `ne`, `lt`, `gt`, `le`, and `ge` use the same color as `if`. GPPL Classic Dark keeps its original pink.
+
+- **Boolean literals in built-in function arguments no longer produce false syntax errors.** Calls such as `get_axis_name(true, 1)` are accepted in Community and PRO.
+
+- **Hover remains available for `active(...)` and `change(...)` on the left side of assignments.**
+
+- **Hover and undeclared-name diagnostics now agree on built-in function calls.** Function names in comments and ordinary function names used without required parentheses no longer show misleading function help.
+- **Variables declared in another procedure no longer hide undeclared-name warnings.** Local variables are resolved only within their own procedure.
+
 ## [1.7.1] — 2026-10-18
 
 ### Fixed

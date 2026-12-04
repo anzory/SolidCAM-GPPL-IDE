@@ -1,4 +1,7 @@
 {
+  "command.reopenWindows1251.title": "Переоткрыть этот файл в Windows-1251",
+  "configuration.diagnostics.builtinArgumentType": "PRO: уровень GPPL4002 для строковых литералов и разрешённых строковых скаляров, переданных напрямую в get_axis_name. Числовые/логические преобразования, аргументы в скобках и другие функции не проверяются.",
+  "configuration.diagnostics.builtinArgumentCount": "PRO: уровень GPPL4001 для документированного числа аргументов get_axis_name и get_axis_value_in_lable. Проверка пропускается при синтаксических ошибках в документе. Типы аргументов не проверяются.",
   "displayName": "Postprocessor IDE for SolidCAM",
   "description": "Полная поддержка языка SolidCAM GPPL в VSCode: подсветка, форматирование, автозаполнение, Code Lens, фрагменты кода и многое другое. Создавайте свой постпроцессор для SolidCAM как профессионал.",
   "configuration.title": "GPPL",

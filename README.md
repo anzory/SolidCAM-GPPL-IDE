@@ -63,6 +63,8 @@ Merge the rules into your existing settings; semantic highlighting must be enabl
 
 Community 1.7.0 adds separate categories for word comparisons, logic, generation braces, `nb/nl`, `:`, built-in functions, and system/user procedures. These selectors are not available in 1.6.3. In GPP mode, use `:gpp`; with semantic highlighting off, that mode uses the SolidCAM extension's grammar.
 
+Since Community 1.8.0, word operators follow the theme's keyword color. To keep custom colors from 1.7.x, move word comparison rules to `keyword.comparison:gppl` and word logic rules to `keyword.logical:gppl`. The `operator.logical:gppl` selector colors `!`. For TextMate rules, the word scopes are `keyword.control.comparison.gppl` and `keyword.control.logical.gppl`.
+
 ### Keep procedure documentation in sync
 
 **Since Community 1.7.0:** renaming a procedure parameter with **F2** also updates its `<param name="...">` attribute in the adjacent `;;;` XML documentation block. The declaration, references and documentation name change together, with one Undo/Redo operation. Description text and other procedures remain unchanged.
@@ -74,6 +76,8 @@ The command updates an existing adjacent `;;;` block. To create one, type `;;;` 
 ### Check your file encoding
 
 The default is **Windows-1252**. For Cyrillic postprocessors, configure **Windows-1251** for both `gppl.encoding` and VS Code's GPPL file encoding. If text opens incorrectly, use **Reopen with Encoding** before saving. See the [encoding guide](https://gppl-ide.ru/docs/encoding/) for settings and the difference between reopening and converting a file.
+
+Since Community 1.8.0, **Reopen This File with Windows-1251** is available from the Command Palette and as a Quick Fix on garbled text. VS Code 1.100 and later reopen the file directly. Earlier supported versions open the encoding picker. If the file contains unsaved edits, the command offers to copy them to a new tab.
 
 The extension synchronizes the User GPPL file encoding when the project does not override `gppl.encoding`. Workspace and Folder settings are preserved. If an override conflicts with the language server's encoding, a warning opens the relevant settings; adjust the conflicting values manually. The server uses one encoding per VS Code window, so different Folder encodings in a multi-root workspace require separate windows or matching settings. Changing a setting does not reopen or convert an already open document.
 

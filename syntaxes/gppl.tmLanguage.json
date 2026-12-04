@@ -91,12 +91,20 @@
       "match": "(?i)@[a-z][a-z0-9_]*"
     },
     "comparison": {
-      "name": "keyword.operator.comparison.word.gppl",
+      "name": "keyword.control.comparison.gppl",
       "match": "(?i)(?<![a-z0-9_@])(?:eq|ne|lt|gt|le|ge)(?![a-z0-9_])"
     },
     "logical": {
-      "name": "keyword.operator.logical.gppl",
-      "match": "(?i)(?<![a-z0-9_@])(?:and|or|not)(?![a-z0-9_])|!(?!=)"
+      "patterns": [
+        {
+          "name": "keyword.control.logical.gppl",
+          "match": "(?i)(?<![a-z0-9_@])(?:and|or|not)(?![a-z0-9_])"
+        },
+        {
+          "name": "keyword.operator.logical.gppl",
+          "match": "!(?!=)"
+        }
+      ]
     },
     "generation": {
       "name": "punctuation.section.generation.gppl",
