@@ -8,7 +8,7 @@ Please upgrade to the most recent version listed on the
 
 | Version      | Supported          |
 | ------------ | ------------------ |
-| 1.8.x        | ✅                 |
+| 1.9.x        | ✅                 |
 | 1.0.2, 1.0.3 | ✅ (security only) |
 | 1.0.0, 1.0.1 | ❌ **withdrawn**   |
 | < 1.0.0      | ❌                 |

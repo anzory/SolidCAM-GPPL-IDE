@@ -2,6 +2,22 @@
 
 ## [Unreleased]
 
+## [1.9.0] — 2026-12-11
+
+### Added
+
+- **Community now follows includes across files.** Use the GPPL Project explorer, workspace symbols, completion, hover, Go to Definition, Find All References, and Rename throughout the postprocessor. Included files can use the main post’s VMID parameters.
+- Both editions check documented argument counts (GPPL4001) and argument types (GPPL4002) for supported built-in functions. Each check has its own severity setting.
+- **Unused local variables** are marked as information (GPPL4003) at their declaration.
+
+### Changed
+
+- **Undeclared variables** are errors in the main post and its connected files. A separate include with an unknown main post warns. A missing include path warns on the directive and unresolved variables remain errors.
+
+### Fixed
+
+- Find All References keeps a local variable separate from globals of the same name and retains results when an included file is closed.
+
 ## [1.8.0] — 2026-12-04
 
 ### Added

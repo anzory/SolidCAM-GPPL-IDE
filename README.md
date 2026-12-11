@@ -4,7 +4,7 @@
 [![Installs](https://vsmarketplacebadges.dev/installs-short/anzory.vscode-gppl-ide.svg)](https://marketplace.visualstudio.com/items?itemName=anzory.vscode-gppl-ide)
 [![Rating](https://vsmarketplacebadges.dev/rating-short/anzory.vscode-gppl-ide.svg)](https://marketplace.visualstudio.com/items?itemName=anzory.vscode-gppl-ide&ssr=false#review-details)
 
-Write and maintain GPPL postprocessors for **SolidCAM and InventorCAM** in Visual Studio Code. Community provides completion, navigation, diagnostics, and formatting for individual `.gpp` files.
+Write and maintain GPPL postprocessors for **SolidCAM and InventorCAM** in Visual Studio Code. Community provides completion, navigation, diagnostics, and formatting across a postprocessor and its included `.gpp` files.
 
 **[Website](https://gppl-ide.ru/) · [Documentation](https://gppl-ide.ru/docs/) · [Install Community](https://marketplace.visualstudio.com/items?itemName=anzory.vscode-gppl-ide)**
 
@@ -15,16 +15,18 @@ Write and maintain GPPL postprocessors for **SolidCAM and InventorCAM** in Visua
 - **Write with context.** Semantic highlighting, hover descriptions, signature help, and completion for your symbols, **1633 system variables**, **199 system procedures**, and **95 built-in functions**. [Editor guide](https://gppl-ide.ru/docs/editor/). Newly recognized catalog names may have no description or confirmed type yet.
 - **Complete calls faster.** Procedure and built-in function completion inserts argument placeholders; a selected expression can become the first argument.
 - **Find and fix problems.** Syntax, semantic, and encoding diagnostics with Quick Fixes for supported issues, including duplicate declarations and missing block endings. [Diagnostics guide](https://gppl-ide.ru/docs/diagnostics/).
-- **Navigate your code.** Go to Definition, Find All References, and scope-aware Rename within a file, plus Outline, folding, snippets, and formatting.
+- **Navigate your code.** Go to Definition, Find All References, and scope-aware Rename across connected files, plus Outline, folding, snippets, and formatting.
 - **Use machine parameters.** Recognize supported user variables from the matching `.vmid` file in completion, hover, and type checking. [VMID guide](https://gppl-ide.ru/docs/vmid/).
 
 Descriptions, diagnostics, and extension UI follow VS Code's display language: **English, Russian, or German**.
 
 ## Community and PRO
 
-**Community is free and available now.** Its symbol analysis operates within the current file.
+**Community** includes the project explorer, include diagnostics, workspace symbols and cross-file editing. Open the postprocessor folder and its main `.gpp` file.
 
-**PRO is in closed beta and has not been publicly released.** Project navigation and cross-file analysis are being tested with invited participants. See [edition availability and comparison](https://gppl-ide.ru/editions/).
+**PRO is in closed beta and has not been publicly released.** Community 1.9.0 and PRO 2.0.0-beta.18 both check documented argument counts and types for supported built-in functions (GPPL4001/4002). See [edition availability and comparison](https://gppl-ide.ru/editions/).
+
+An unresolved variable is an error (GPPL2007). An include file with an unknown main post can only warn about an unresolved variable. A missing include path gives GPPL2012 on the directive and unresolved variables remain errors. GPPL4003 marks an unused local declaration as information.
 
 ## Get started
 

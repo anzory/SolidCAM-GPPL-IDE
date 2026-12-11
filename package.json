@@ -2,7 +2,7 @@
   "name": "vscode-gppl-ide",
   "displayName": "%displayName%",
   "description": "%description%",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "publisher": "anzory",
   "author": {
     "name": "Andrey Zorin"
@@ -392,7 +392,7 @@
         {
           "id": "solidcam-gppl.projectExplorer",
           "name": "%view.projectExplorer.title%",
-          "when": "solidcam-gppl.proActive"
+          "when": "solidcam-gppl.workspaceReady"
         }
       ]
     },
@@ -417,11 +417,11 @@
         },
         {
           "command": "solidcam-gppl.createProjectFile",
-          "when": "solidcam-gppl.proActive"
+          "when": "solidcam-gppl.workspaceReady && workspaceFolderCount > 0"
         },
         {
           "command": "solidcam-gppl.refreshProjectExplorer",
-          "when": "solidcam-gppl.proActive"
+          "when": "solidcam-gppl.workspaceReady"
         }
       ],
       "editor/context": [
