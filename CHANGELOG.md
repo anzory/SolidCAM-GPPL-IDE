@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [1.9.1] — 2026-12-12
+
+### Fixed
+
+- Newly created `.gpp` files now appear in the GPPL Project explorer and workspace symbol search when created while another file change is being sent to the server.
+
 ## [1.9.0] — 2026-12-11
 
 ### Added
