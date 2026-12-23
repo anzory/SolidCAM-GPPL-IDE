@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+## [2.0.2] — 2026-12-24
+
+### Fixed
+
+- GPPL now recognizes 24 confirmed `axes_order_*` constants as well as `normal` and `tangent`. Misspelled names still produce an error.
+- Valid expressions such as `round(get_axis_value_before_job(index_job, "B"), 3)` and `if abs(x eq 1) then` no longer trigger syntax errors.
+- The parser accepts `\c` in strings and a final comment without a trailing newline.
+- Assigning the binary flag `userDef_a` to a logical variable no longer produces a type warning.
+
 ## [2.0.1] — 2026-12-24
 
 ### Fixed
