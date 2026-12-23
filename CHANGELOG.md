@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [2.0.1] — 2026-12-24
+
+### Fixed
+
+- Opening a Git comparison no longer adds duplicate diagnostics or false undeclared-identifier errors for VMID parameters to the Problems panel. The working copy keeps its diagnostics, and both sides of the comparison retain syntax highlighting.
+
 ## [2.0.0] — 2026-12-23
 
 **Requires VS Code 1.100 or later on Windows x64.** VS Code 1.85 is no longer supported. Update VS Code before installing this release. Community and PRO now share version 2.0.0. Choose one package for your installation.

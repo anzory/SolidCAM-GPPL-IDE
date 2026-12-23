@@ -8,9 +8,11 @@ Write and maintain GPPL postprocessors for **SolidCAM and InventorCAM** in Visua
 
 **[Website](https://gppl-ide.ru/) · [Documentation](https://gppl-ide.ru/docs/) · [Install Community](https://marketplace.visualstudio.com/items?itemName=anzory.vscode-gppl-ide)**
 
-## What’s new in 2.0.0
+## What’s new in 2.0.1
 
-GPPL IDE 2.0.0 includes a major security update and requires **VS Code 1.100 or later**. VS Code 1.85 is no longer supported. Update VS Code before installing the extension.
+Comparing a postprocessor with an earlier Git revision no longer adds duplicate diagnostics or false errors for VMID parameters. Both sides keep their syntax highlighting, and the Problems panel shows diagnostics for the working copy.
+
+GPPL IDE 2.0.1 includes the security update from 2.0.0 and requires **VS Code 1.100 or later**. VS Code 1.85 is no longer supported.
 
 [![GPPL Community in VS Code: syntax highlighting, procedure outline, and an xpos reference tooltip.](images/overview.png)](https://gppl-ide.ru/#screenshots)
 
