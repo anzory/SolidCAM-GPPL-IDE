@@ -8,6 +8,10 @@ Write and maintain GPPL postprocessors for **SolidCAM and InventorCAM** in Visua
 
 **[Website](https://gppl-ide.ru/) · [Documentation](https://gppl-ide.ru/docs/) · [Install Community](https://marketplace.visualstudio.com/items?itemName=anzory.vscode-gppl-ide)**
 
+## What’s new in 2.0.0
+
+GPPL IDE 2.0.0 includes a major security update and requires **VS Code 1.100 or later**. VS Code 1.85 is no longer supported. Update VS Code before installing the extension.
+
 [![GPPL Community in VS Code: syntax highlighting, procedure outline, and an xpos reference tooltip.](images/overview.png)](https://gppl-ide.ru/#screenshots)
 
 ## What you can do
@@ -17,20 +21,27 @@ Write and maintain GPPL postprocessors for **SolidCAM and InventorCAM** in Visua
 - **Find and fix problems.** Syntax, semantic, and encoding diagnostics with Quick Fixes for supported issues, including duplicate declarations and missing block endings. [Diagnostics guide](https://gppl-ide.ru/docs/diagnostics/).
 - **Navigate your code.** Go to Definition, Find All References, and scope-aware Rename across connected files, plus Outline, folding, snippets, and formatting.
 - **Use machine parameters.** Recognize supported user variables from the matching `.vmid` file in completion, hover, and type checking. [VMID guide](https://gppl-ide.ru/docs/vmid/).
+- **Read SolidCAM traces.** Open a saved SolidCAM `.trace` file to highlight events, parameters, values and change flags (`T` for changed, `F` for unchanged). The editor uses `gppl.encoding` for recognized SolidCAM traces. This works without a project or a running SolidCAM session. If the status bar shows **Plain Text** or **GPP**, choose **SolidCAM Trace** from the language mode menu and check for a conflicting `*.trace` entry in `files.associations`.
 
 Descriptions, diagnostics, and extension UI follow VS Code's display language: **English, Russian, or German**.
 
 ## Community and PRO
 
+Adding or removing workspace folders restarts the GPPL language server and rebuilds the project tree. Open documents are synchronized again. Each folder can have its own project manifest. A manifest's `root` must stay within the physical workspace folder where the manifest was found.
+
+Background indexing has a shared 64 MiB limit for the UTF-16 source text of files read from disk. Syntax trees and other analysis data use additional memory. If indexing reaches the limit, open a smaller folder or exclude unrelated files with `solidcam-gppl.workspace.excludeGlobs`. You can still open and edit files directly.
+
+If F2 cannot verify all connected files, it cancels the rename without applying any edits. Wait for indexing or file closure to finish, then retry. If the index reached a limit, narrow the workspace and reload the window. Request a new Quick Fix after editing or reopening a document. Apply the fix while its editor is visible.
+
 **Community** includes the project explorer, include diagnostics, workspace symbols and cross-file editing. Open the postprocessor folder and its main `.gpp` file.
 
-**PRO is in closed beta and has not been publicly released.** Community 1.9.0 and PRO 2.0.0-beta.18 both check documented argument counts and types for supported built-in functions (GPPL4001/4002). See [edition availability and comparison](https://gppl-ide.ru/editions/).
+**PRO** includes the Community editor and adds license management and the GPPL Workspace skill for compatible AI agents. Community and PRO share the same version number and extension ID. Choose one package. The PRO filename ends in `-pro.vsix`. See [edition availability and comparison](https://gppl-ide.ru/editions/).
 
 An unresolved variable is an error (GPPL2007). An include file with an unknown main post can only warn about an unresolved variable. A missing include path gives GPPL2012 on the directive and unresolved variables remain errors. GPPL4003 marks an unused local declaration as information.
 
 ## Get started
 
-Requires **Windows x64 and VS Code 1.85 or later**. The language server includes its .NET runtime.
+Requires **Windows x64 and VS Code 1.100 or later**. The language server includes its .NET runtime.
 
 Install from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=anzory.vscode-gppl-ide), or run:
 
@@ -44,7 +55,7 @@ For offline installation, download the Community VSIX from [GitHub Releases](htt
 
 ### Color theme
 
-Community 1.7.0 renames the bundled theme to **GPPL Classic Dark** (previously **GPPL UltraEdit**), with the same palette. Select it through **Preferences: Color Theme**. Its settings ID remains `GPPL UltraEdit`, so an existing `workbench.colorTheme` selection and `[GPPL UltraEdit]` color overrides continue to work. Keep that ID when editing settings JSON; no migration is needed.
+Select **GPPL Classic Dark** through **Preferences: Color Theme**. If your settings still reference `GPPL UltraEdit`, select the theme again and rename any `[GPPL UltraEdit]` color overrides to `[GPPL Classic Dark]`. The palette is unchanged.
 
 ### Customize token colors
 
@@ -79,7 +90,7 @@ The command updates an existing adjacent `;;;` block. To create one, type `;;;` 
 
 The default is **Windows-1252**. For Cyrillic postprocessors, configure **Windows-1251** for both `gppl.encoding` and VS Code's GPPL file encoding. If text opens incorrectly, use **Reopen with Encoding** before saving. See the [encoding guide](https://gppl-ide.ru/docs/encoding/) for settings and the difference between reopening and converting a file.
 
-Since Community 1.8.0, **Reopen This File with Windows-1251** is available from the Command Palette and as a Quick Fix on garbled text. VS Code 1.100 and later reopen the file directly. Earlier supported versions open the encoding picker. If the file contains unsaved edits, the command offers to copy them to a new tab.
+Since Community 1.8.0, **Reopen This File with Windows-1251** is available from the Command Palette and as a Quick Fix on garbled text. VS Code reopens the file directly. If the file contains unsaved edits, the command offers to copy them to a new tab.
 
 The extension synchronizes the User GPPL file encoding when the project does not override `gppl.encoding`. Workspace and Folder settings are preserved. If an override conflicts with the language server's encoding, a warning opens the relevant settings; adjust the conflicting values manually. The server uses one encoding per VS Code window, so different Folder encodings in a multi-root workspace require separate windows or matching settings. Changing a setting does not reopen or convert an already open document.
 

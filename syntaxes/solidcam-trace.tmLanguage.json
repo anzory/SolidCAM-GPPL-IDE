@@ -1,0 +1,79 @@
+{
+  "name": "SolidCAM Trace",
+  "scopeName": "source.solidcam-trace",
+  "patterns": [
+    {
+      "comment": "Enable trace records and continuations only after the first valid event header.",
+      "begin": "^(?=\\s*\\(\\s*[+-]?[0-9]+\\s*\\)@[\\p{L}\\p{Nd}_]+\\s*==>)",
+      "end": "(?!)",
+      "patterns": [
+        {
+          "begin": "^\\s*(\\(\\s*[+-]?[0-9]+\\s*\\))(@[\\p{L}\\p{Nd}_]+)\\s*(==>)",
+          "beginCaptures": {
+            "1": { "name": "comment.line.number-sign.solidcam-trace" },
+            "2": { "name": "entity.name.function.solidcam-trace" },
+            "3": { "name": "keyword.operator.solidcam-trace" }
+          },
+          "end": "$|^(?=\\s*\\(\\s*[+-]?[0-9]+\\s*\\)@[\\p{L}\\p{Nd}_]+\\s*==>)",
+          "patterns": [{ "include": "#parameters" }]
+        },
+        {
+          "begin": "^\\s*(\\.\\.>)",
+          "beginCaptures": {
+            "1": { "name": "keyword.operator.solidcam-trace" }
+          },
+          "end": "$|^(?=\\s*\\(\\s*[+-]?[0-9]+\\s*\\)@[\\p{L}\\p{Nd}_]+\\s*==>)",
+          "patterns": [{ "include": "#parameters" }]
+        }
+      ]
+    }
+  ],
+  "repository": {
+    "parameters": {
+      "patterns": [
+        {
+          "comment": "A quoted value can span physical lines. Leave a continuation prefix outside the string scope and reset on a new event.",
+          "begin": "(?<![\\p{L}\\p{Nd}_])([\\p{L}\\p{Nd}_]+)[^\\S\\r\\n]*:[^\\S\\r\\n]*(')",
+          "beginCaptures": {
+            "1": { "name": "variable.parameter.solidcam-trace" },
+            "2": { "name": "string.quoted.single.solidcam-trace" }
+          },
+          "end": "(')(?:(?:(T)|(F))(?=\\s|$))?|^(?=\\s*\\(\\s*[+-]?[0-9]+\\s*\\)@[\\p{L}\\p{Nd}_]+\\s*==>)",
+          "endCaptures": {
+            "1": { "name": "string.quoted.single.solidcam-trace" },
+            "2": { "name": "keyword.control.changed.solidcam-trace" },
+            "3": { "name": "keyword.control.unchanged.solidcam-trace" }
+          },
+          "applyEndPatternLast": true,
+          "patterns": [
+            {
+              "match": "^(?!\\s*\\(\\s*[+-]?[0-9]+\\s*\\)@[\\p{L}\\p{Nd}_]+\\s*==>)[^\\r\\n]*?\\.\\.>"
+            },
+            {
+              "name": "string.quoted.single.solidcam-trace",
+              "match": "(?!^\\s*\\(\\s*[+-]?[0-9]+\\s*\\)@[\\p{L}\\p{Nd}_]+\\s*==>)[^'\\r\\n]+"
+            }
+          ]
+        },
+        {
+          "comment": "A parameter may be empty, numeric or bare. A trailing T/F on a value marks its change status.",
+          "match": "(?<![\\p{L}\\p{Nd}_])([\\p{L}\\p{Nd}_]+)[^\\S\\r\\n]*:[^\\S\\r\\n]*(?:(?![\\p{L}_][\\p{L}\\p{Nd}_]*[^\\S\\r\\n]*:)(?:([+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)(?:(T)|(F))?(?=\\s|$)|(\\S+?)(?:(T)|(F))(?=\\s|$)|(\\S+)))?",
+          "captures": {
+            "1": { "name": "variable.parameter.solidcam-trace" },
+            "2": { "name": "constant.numeric.solidcam-trace" },
+            "3": { "name": "keyword.control.changed.solidcam-trace" },
+            "4": { "name": "keyword.control.unchanged.solidcam-trace" },
+            "5": { "name": "constant.language.solidcam-trace" },
+            "6": { "name": "keyword.control.changed.solidcam-trace" },
+            "7": { "name": "keyword.control.unchanged.solidcam-trace" },
+            "8": { "name": "constant.language.solidcam-trace" }
+          }
+        },
+        {
+          "comment": "Consume unrecognized words to avoid highlighting a parameter-like substring inside them.",
+          "match": "\\S+"
+        }
+      ]
+    }
+  }
+}

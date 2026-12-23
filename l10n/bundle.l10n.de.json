@@ -2,7 +2,6 @@
   "Reopen This File with Windows-1251": "Diese Datei mit Windows-1251 erneut öffnen",
   "Copy Edits to a New Tab": "Änderungen in einen neuen Tab kopieren",
   "This file has unsaved edits. Keep a copy of your edits before reopening the file from disk.": "Die Datei enthält ungespeicherte Änderungen. Kopieren Sie die Änderungen, bevor Sie die Datei erneut vom Datenträger öffnen.",
-  "Choose Reopen with Encoding, then Cyrillic (Windows 1251).": "Wählen Sie „Mit Codierung erneut öffnen“ und anschließend „Kyrillisch (Windows 1251)“.",
   "Log file not found: {0}": "Log-Datei nicht gefunden: {0}",
   "Failed to open log file: {0}": "Log-Datei konnte nicht geöffnet werden: {0}",
   "Enter your PRO license serial number": "PRO-Lizenz-Seriennummer eingeben",
@@ -73,5 +72,11 @@
   "Open Encoding Settings": "Kodierungseinstellungen öffnen",
   "SolidCAM GPPL: could not synchronize file encoding. Check your settings and the Output channel.": "SolidCAM GPPL: Die Dateikodierung konnte nicht synchronisiert werden. Prüfen Sie die Einstellungen und den Ausgabekanal.",
   "SolidCAM GPPL: the project overrides gppl.encoding. Change the project setting manually; user settings were not changed.": "SolidCAM GPPL: Das Projekt überschreibt gppl.encoding. Ändern Sie die Projekteinstellung manuell; die Benutzereinstellungen wurden nicht geändert.",
-  "SolidCAM GPPL: file encoding does not match the language server ({0}). Review gppl.encoding and language-specific files.encoding in User, Workspace and Folder settings.": "SolidCAM GPPL: Die Dateikodierung stimmt nicht mit dem Sprachserver ({0}) überein. Prüfen Sie gppl.encoding und die sprachspezifische Einstellung files.encoding in den Benutzer-, Arbeitsbereichs- und Ordnereinstellungen."
+  "SolidCAM GPPL: file encoding does not match the language server ({0}). Review gppl.encoding and language-specific files.encoding in User, Workspace and Folder settings.": "SolidCAM GPPL: Die Dateikodierung stimmt nicht mit dem Sprachserver ({0}) überein. Prüfen Sie gppl.encoding und die sprachspezifische Einstellung files.encoding in den Benutzer-, Arbeitsbereichs- und Ordnereinstellungen.",
+  "Reload Window": "Fenster neu laden",
+  "Quick Fix is no longer applicable. Request it again.": "Die Schnellkorrektur ist nicht mehr anwendbar. Fordern Sie sie erneut an.",
+  "The license service response was interrupted.": "Die Antwort des Lizenzdienstes wurde unterbrochen.",
+  "Finish sending the request in your email client.": "Senden Sie die Anfrage in Ihrem E-Mail-Programm ab.",
+  "Unable to open the email client.": "Das E-Mail-Programm konnte nicht geöffnet werden.",
+  "Could not read the selected trace.": "Der ausgewählte Trace konnte nicht gelesen werden."
 }

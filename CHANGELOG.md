@@ -2,6 +2,37 @@
 
 ## [Unreleased]
 
+## [2.0.0] — 2026-12-23
+
+**Requires VS Code 1.100 or later on Windows x64.** VS Code 1.85 is no longer supported. Update VS Code before installing this release. Community and PRO now share version 2.0.0. Choose one package for your installation.
+
+### Added
+
+- **SolidCAM Trace** highlights events, parameters, values and change flags in saved `.trace` files, including multi-line events. Recognized traces use the code page selected in `gppl.encoding`.
+- **PRO** includes the GPPL Workspace skill for compatible AI agents. The skill uses the tools available in the agent host.
+
+### Fixed
+
+- F2 cancels a cross-file rename if a closed buffer is still being replaced or indexing limits could hide references.
+- Quick Fix checks the current document before applying edits. An outdated action can no longer delete an assignment or insert a second initialization procedure.
+- Include links survive VMID updates and opening a standalone library before its caller. Scanning another workspace folder no longer drops pending file updates.
+- After a failed workspace restart, you can reload the window immediately or change folders again to start a fresh language client.
+- In PRO, **Refresh License** can restore an expired license after renewal. The status bar reflects renewed license terms. Failed verification after license replacement clears the previous active state.
+- Deeply nested regions no longer crash the language server when Outline opens.
+- Closing a file during indexing no longer holds up edits. Closing a deleted include restores the missing-file warning in its parent.
+- Adding or removing a workspace folder refreshes the project tree and language server. Creating a project ignores files in similarly named sibling folders.
+- Changes to VMID variables now update the workspace index together with diagnostics.
+- The license request form accepts a retry after a failed or interrupted submission.
+
+### Changed
+
+- The Windows-1251 Quick Fix uses the VS Code encoding API to reopen the selected file.
+- Background indexing limits cached disk text to 64 MiB per window. Open documents remain available when this limit is reached.
+
+### Security
+
+- Both editions include a major security update.
+
 ## [1.9.1] — 2026-12-12
 
 ### Fixed

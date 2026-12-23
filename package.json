@@ -2,7 +2,7 @@
   "name": "vscode-gppl-ide",
   "displayName": "%displayName%",
   "description": "%description%",
-  "version": "1.9.1",
+  "version": "2.0.0",
   "publisher": "anzory",
   "author": {
     "name": "Andrey Zorin"
@@ -15,7 +15,7 @@
   },
   "l10n": "./l10n",
   "engines": {
-    "vscode": "^1.85.0"
+    "vscode": "^1.100.0"
   },
   "categories": [
     "Programming Languages",
@@ -33,6 +33,7 @@
   "activationEvents": [
     "onLanguage:gppl",
     "onLanguage:gpp",
+    "onLanguage:solidcam-trace",
     "onDebugResolve:gpp",
     "onCommand:solidcam-gppl.activatePro"
   ],
@@ -64,6 +65,15 @@
           "dark": "./images/icon.png"
         },
         "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "solidcam-trace",
+        "aliases": [
+          "SolidCAM Trace"
+        ],
+        "extensions": [
+          ".trace"
+        ]
       }
     ],
     "grammars": [
@@ -71,11 +81,16 @@
         "language": "gppl",
         "scopeName": "source.gppl",
         "path": "./syntaxes/gppl.tmLanguage.json"
+      },
+      {
+        "language": "solidcam-trace",
+        "scopeName": "source.solidcam-trace",
+        "path": "./syntaxes/solidcam-trace.tmLanguage.json"
       }
     ],
     "themes": [
       {
-        "id": "GPPL UltraEdit",
+        "id": "GPPL Classic Dark",
         "label": "GPPL Classic Dark",
         "uiTheme": "vs-dark",
         "path": "./themes/gppl-ultraedit.json"
@@ -190,6 +205,9 @@
       }
     },
     "configurationDefaults": {
+      "[solidcam-trace]": {
+        "editor.semanticHighlighting.enabled": true
+      },
       "[gppl]": {
         "editor.semanticHighlighting.enabled": true,
         "editor.wordSeparators": "`~!#$%^&*()-=+[{]}\\|;:'\",.<>/?",
@@ -198,6 +216,9 @@
       },
       "editor.semanticTokenColorCustomizations": {
         "rules": {
+          "keyword.traceChanged:solidcam-trace": {
+            "fontStyle": "bold"
+          },
           "variable.readonly.defaultLibrary:gppl": {
             "fontStyle": "italic"
           },
@@ -211,6 +232,35 @@
       }
     },
     "semanticTokenScopes": [
+      {
+        "language": "solidcam-trace",
+        "scopes": {
+          "label": [
+            "comment.line.number-sign.solidcam-trace"
+          ],
+          "function": [
+            "entity.name.function.solidcam-trace"
+          ],
+          "operator": [
+            "keyword.operator.solidcam-trace"
+          ],
+          "parameter": [
+            "variable.parameter.solidcam-trace"
+          ],
+          "number": [
+            "constant.numeric.solidcam-trace"
+          ],
+          "string": [
+            "string.quoted.single.solidcam-trace"
+          ],
+          "enumMember": [
+            "constant.language.solidcam-trace"
+          ],
+          "keyword": [
+            "keyword.control.solidcam-trace"
+          ]
+        }
+      },
       {
         "language": "gppl",
         "scopes": {
@@ -440,6 +490,14 @@
       ]
     },
     "semanticTokenModifiers": [
+      {
+        "id": "traceChanged",
+        "description": "SolidCAM trace value marked as changed (T)."
+      },
+      {
+        "id": "traceUnchanged",
+        "description": "SolidCAM trace value marked as unchanged (F)."
+      },
       {
         "id": "boolean",
         "description": "GPPL boolean constants."

@@ -12,6 +12,15 @@
     "editor.lineHighlightBackground": "#101010"
   },
   "semanticTokenColors": {
+    "label:solidcam-trace": "#929BAD",
+    "function:solidcam-trace": "#00CACA",
+    "operator:solidcam-trace": "#929BAD",
+    "parameter:solidcam-trace": "#C0C0C0",
+    "number:solidcam-trace": "#F5CB49",
+    "string:solidcam-trace": "#A6E22E",
+    "enumMember:solidcam-trace": "#D2A8FF",
+    "keyword.traceChanged:solidcam-trace": { "foreground": "#FF8080", "fontStyle": "bold" },
+    "keyword.traceUnchanged:solidcam-trace": "#929BAD",
     "keyword": "#F92672",
     "keyword.interrupt": { "foreground": "#FF0000", "fontStyle": "bold italic" },
     "namespace": "#F92672",

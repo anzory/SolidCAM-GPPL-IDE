@@ -36,7 +36,7 @@ The individual license texts are provided at the end of this document.
 - **Copyright (semver):** (c) Isaac Z. Schlueter and Contributors
 - **License:** ISC
 - **Home:** <https://github.com/isaacs/minimatch>, <https://github.com/npm/node-semver>
-- **Packages:** `minimatch` 5.1.9, `semver` 7.7.4
+- **Packages:** `minimatch` 5.1.9, `semver` 7.8.6
 - **Note:** Bundled transitive dependencies of `vscode-languageclient`.
 
 ---
