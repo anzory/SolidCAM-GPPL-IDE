@@ -8,13 +8,11 @@ Write and maintain GPPL postprocessors for **SolidCAM and InventorCAM** in Visua
 
 **[Website](https://gppl-ide.ru/) · [Documentation](https://gppl-ide.ru/docs/) · [Install Community](https://marketplace.visualstudio.com/items?itemName=anzory.vscode-gppl-ide)**
 
-## What’s new in 2.0.2
+## What’s new in 2.1.0
 
-The editor now recognizes 24 axis-order constants, `normal` and `tangent`. It also accepts comparisons inside `abs()`, nested calls such as `round(get_axis_value_before_job(index_job, "B"), 3)`, and assignments from `userDef_a` to logical variables.
+Hover over `COMP_LEFT` in `if side eq COMP_LEFT then` to see its type and value. Hover over `side` to compare the available compensation modes. Completion and highlighting also distinguish system constants from variables.
 
-Comparing a postprocessor with an earlier Git revision no longer adds duplicate diagnostics or false errors for VMID parameters. Both sides keep their syntax highlighting, and the Problems panel shows diagnostics for the working copy.
-
-GPPL IDE 2.0.2 includes the security update from 2.0.0 and requires **VS Code 1.100 or later**. VS Code 1.85 is no longer supported.
+GPPL IDE requires **VS Code 1.100 or later**. VS Code 1.85 is no longer supported.
 
 [![GPPL Community in VS Code: syntax highlighting, procedure outline, and an xpos reference tooltip.](images/overview.png)](https://gppl-ide.ru/#screenshots)
 

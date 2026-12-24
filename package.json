@@ -2,7 +2,7 @@
   "name": "vscode-gppl-ide",
   "displayName": "%displayName%",
   "description": "%description%",
-  "version": "2.0.2",
+  "version": "2.1.0",
   "publisher": "anzory",
   "author": {
     "name": "Andrey Zorin"
@@ -273,6 +273,9 @@
           "variable.readonly": [
             "variable.other.constant.gppl"
           ],
+          "enumMember": [
+            "constant.language.gppl"
+          ],
           "function": [
             "entity.name.function.gppl"
           ],
@@ -340,6 +343,9 @@
           ],
           "variable.readonly": [
             "variable.other.constant.gppl"
+          ],
+          "enumMember": [
+            "constant.language.gppl"
           ],
           "function": [
             "entity.name.function.gppl"

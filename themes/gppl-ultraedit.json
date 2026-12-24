@@ -19,6 +19,8 @@
     "number:solidcam-trace": "#F5CB49",
     "string:solidcam-trace": "#A6E22E",
     "enumMember:solidcam-trace": "#D2A8FF",
+    "enumMember:gppl": "#D2A8FF",
+    "enumMember:gpp": "#D2A8FF",
     "keyword.traceChanged:solidcam-trace": { "foreground": "#FF8080", "fontStyle": "bold" },
     "keyword.traceUnchanged:solidcam-trace": "#929BAD",
     "keyword": "#F92672",

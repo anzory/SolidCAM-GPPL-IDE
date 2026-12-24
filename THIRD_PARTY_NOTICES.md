@@ -49,7 +49,7 @@ The individual license texts are provided at the end of this document.
 - **License:** BSD-3-Clause
 - **Home:** <https://github.com/antlr/antlr4>
 - **Package:** `Antlr4.Runtime.Standard` 4.13.1
-- **Integration:** The generated parser is supplied by the private `SolidCAM.GPPL.Language` 1.2.1 package; the ANTLR runtime license remains unchanged.
+- **Integration:** The generated parser is supplied by the private `SolidCAM.GPPL.Language` 1.3.0-preview.5 package. The ANTLR runtime license remains unchanged.
 - **Authors:** Eric Vergnaud, Terence Parr, Sam Harwell
 
 ### OmniSharp LanguageServer Protocol (MIT)
@@ -470,7 +470,7 @@ Applies to: `Serilog`, `Serilog.Extensions.Logging`, `Serilog.Sinks.File`,
 
 ## Notes
 
-- This document was updated on **2026-09-17** for **Community 1.5.5 and PRO 2.0.0-beta.6**.
+- This document was updated on **2026-12-24** for **Community 2.1.0**.
 - License data was extracted from NuGet package metadata (`.nuspec`) in
   the local NuGet cache and official upstream repositories.
 - If you believe an attribution is missing or incorrect, please report it

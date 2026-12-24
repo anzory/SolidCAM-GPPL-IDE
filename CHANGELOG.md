@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [2.1.0] — 2026-12-24
+
+### System constants
+
+- Hover over `COMP_LEFT` to see **system constant** and its integer value, `1`. The editor now distinguishes constants from variables in suggestions and syntax highlighting.
+- Hover over `side` to compare all three compensation modes in one place. You can see `COMP_RIGHT` (0), `COMP_LEFT` (1) and `COMP_OFF` (2) without leaving the procedure.
+
 ## [2.0.2] — 2026-12-24
 
 ### Fixed
