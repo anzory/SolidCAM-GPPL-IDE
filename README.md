@@ -8,7 +8,11 @@ Write and maintain GPPL postprocessors for **SolidCAM and InventorCAM** in Visua
 
 **[Website](https://gppl-ide.ru/) · [Documentation](https://gppl-ide.ru/docs/) · [Install Community](https://marketplace.visualstudio.com/items?itemName=anzory.vscode-gppl-ide)**
 
-## What’s new in 2.1.0
+## What’s new in 2.1.1
+
+The editor highlights extra parentheses around string arguments and accepts valid comparisons with concatenated strings. In procedure calls, pass `xpos` to let the procedure modify the variable, or `(xpos)` to pass its current value.
+
+## System constants in 2.1.0
 
 Hover over `COMP_LEFT` in `if side eq COMP_LEFT then` to see its type and value. Hover over `side` to compare the available compensation modes. Completion and highlighting also distinguish system constants from variables.
 

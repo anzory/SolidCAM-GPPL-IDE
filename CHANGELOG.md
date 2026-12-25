@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [2.1.1] — 2026-12-25
+
+### Fixed
+
+- The editor now points to extra parentheses around string expressions in functions such as `instr` and `strlen`. For example, use `instr('123', s+'3')` instead of `instr('123', (s+'3'))`.
+- Procedure calls distinguish variables passed by reference from values passed in parentheses. Both `call @p(xpos)` and `call @p((xpos))` are valid. The editor flags missing parentheses around computed arguments.
+- The parser accepts comparisons with concatenated strings, arithmetic in the dimension argument of `alen`, and expressions in supported machine queries. It also flags invalid output arguments in `get_axis_vector`.
+
 ## [2.1.0] — 2026-12-24
 
 ### System constants
