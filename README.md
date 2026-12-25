@@ -3,6 +3,7 @@
 [![Marketplace Version](https://vsmarketplacebadges.dev/version/anzory.vscode-gppl-ide.svg)](https://marketplace.visualstudio.com/items?itemName=anzory.vscode-gppl-ide)
 [![Installs](https://vsmarketplacebadges.dev/installs-short/anzory.vscode-gppl-ide.svg)](https://marketplace.visualstudio.com/items?itemName=anzory.vscode-gppl-ide)
 [![Rating](https://vsmarketplacebadges.dev/rating-short/anzory.vscode-gppl-ide.svg)](https://marketplace.visualstudio.com/items?itemName=anzory.vscode-gppl-ide&ssr=false#review-details)
+[![GitHub stars](https://img.shields.io/github/stars/anzory/SolidCAM-GPPL-IDE?style=flat&logo=github&label=GitHub%20stars&color=gold)](https://github.com/anzory/SolidCAM-GPPL-IDE)
 
 Write and maintain GPPL postprocessors for **SolidCAM and InventorCAM** in Visual Studio Code. Community provides completion, navigation, diagnostics, and formatting across a postprocessor and its included `.gpp` files.
 
@@ -101,6 +102,8 @@ Since Community 1.8.0, **Reopen This File with Windows-1251** is available from 
 The extension synchronizes the User GPPL file encoding when the project does not override `gppl.encoding`. Workspace and Folder settings are preserved. If an override conflicts with the language server's encoding, a warning opens the relevant settings; adjust the conflicting values manually. The server uses one encoding per VS Code window, so different Folder encodings in a multi-root workspace require separate windows or matching settings. Changing a setting does not reopen or convert an already open document.
 
 ## Help and release notes
+
+⭐ If GPPL IDE helps you write postprocessors, [give it a star on GitHub](https://github.com/anzory/SolidCAM-GPPL-IDE).
 
 - [Settings](https://gppl-ide.ru/docs/settings/) and [troubleshooting](https://gppl-ide.ru/docs/troubleshooting/)
 - [Changelog](CHANGELOG.md) and [release downloads](https://github.com/anzory/SolidCAM-GPPL-IDE/releases)
