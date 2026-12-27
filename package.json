@@ -2,7 +2,7 @@
   "name": "vscode-gppl-ide",
   "displayName": "%displayName%",
   "description": "%description%",
-  "version": "2.1.1",
+  "version": "2.3.0",
   "publisher": "anzory",
   "author": {
     "name": "Andrey Zorin"
@@ -31,6 +31,7 @@
   ],
   "main": "./extension.js",
   "activationEvents": [
+    "onCommand:solidcam-gppl.captureTrace",
     "onLanguage:gppl",
     "onLanguage:gpp",
     "onLanguage:solidcam-trace",
@@ -201,6 +202,24 @@
             "**/out/**"
           ],
           "description": "%configuration.workspace.excludeGlobs.description%"
+        },
+        "gppl.ai.showStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "scope": "window",
+          "description": "%ai.showStatusBar%"
+        },
+        "gppl.callGraph.autoUpdate": {
+          "type": "boolean",
+          "default": true,
+          "scope": "window",
+          "description": "%callGraph.autoUpdate%"
+        },
+        "gppl.callGraph.followCursor": {
+          "type": "boolean",
+          "default": false,
+          "scope": "window",
+          "description": "%callGraph.followCursor%"
         }
       }
     },
@@ -406,41 +425,77 @@
     ],
     "commands": [
       {
+        "command": "solidcam-gppl.captureTrace",
+        "title": "%command.captureTrace.title%",
+        "category": "GPPL IDE",
+        "icon": "$(record)"
+      },
+      {
+        "command": "solidcam-gppl.startLivePreview",
+        "title": "%command.startLivePreview.title%",
+        "category": "GPPL IDE"
+      },
+      {
+        "command": "solidcam-gppl.showPreviewOutput",
+        "title": "%command.showPreviewOutput.title%",
+        "category": "GPPL IDE"
+      },
+      {
+        "command": "solidcam-gppl.stopLivePreview",
+        "title": "%command.stopLivePreview.title%",
+        "category": "GPPL IDE"
+      },
+      {
         "command": "solidcam-gppl.reopenWindows1251",
         "title": "%command.reopenWindows1251.title%",
-        "category": "SolidCAM GPPL",
+        "category": "GPPL IDE",
         "enablement": "resourceScheme == file && (editorLangId == gppl || editorLangId == gpp)"
       },
       {
         "command": "solidcam-gppl.synchronizeDocumentation",
         "title": "%command.synchronizeDocumentation.title%",
-        "category": "SolidCAM GPPL",
+        "category": "GPPL IDE",
         "enablement": "resourceScheme == file && (editorLangId == gppl || editorLangId == gpp)"
       },
       {
         "command": "solidcam-gppl.openLogs",
         "title": "%command.openLogs.title%",
-        "category": "SolidCAM GPPL"
+        "category": "GPPL IDE"
       },
       {
         "command": "solidcam-gppl.activatePro",
         "title": "%command.activatePro.title%",
-        "category": "SolidCAM GPPL"
+        "category": "GPPL IDE"
       },
       {
         "command": "solidcam-gppl.refreshProLicense",
         "title": "%command.refreshProLicense.title%",
-        "category": "SolidCAM GPPL"
+        "category": "GPPL IDE"
       },
       {
         "command": "solidcam-gppl.createProjectFile",
         "title": "%command.createProjectFile.title%",
-        "category": "SolidCAM GPPL"
+        "category": "GPPL IDE"
       },
       {
         "command": "solidcam-gppl.refreshProjectExplorer",
         "title": "%command.refreshProjectExplorer.title%",
-        "category": "SolidCAM GPPL"
+        "category": "GPPL IDE"
+      },
+      {
+        "command": "solidcam-gppl.configureAgent",
+        "title": "%command.configureAgent.title%",
+        "category": "GPPL IDE"
+      },
+      {
+        "command": "solidcam-gppl.showProcedureGraph",
+        "title": "%command.showProcedureGraph.title%",
+        "category": "GPPL IDE"
+      },
+      {
+        "command": "solidcam-gppl.showPostGraph",
+        "title": "%command.showPostGraph.title%",
+        "category": "GPPL IDE"
       }
     ],
     "views": {
@@ -454,6 +509,22 @@
     },
     "menus": {
       "commandPalette": [
+        {
+          "command": "solidcam-gppl.captureTrace",
+          "when": "!solidcam-gppl.captureUnavailable && isWorkspaceTrusted"
+        },
+        {
+          "command": "solidcam-gppl.startLivePreview",
+          "when": "solidcam-gppl.previewAvailable && solidcam-gppl.workspaceReady && isWorkspaceTrusted && resourceScheme == file && (editorLangId == gppl || editorLangId == gpp)"
+        },
+        {
+          "command": "solidcam-gppl.showPreviewOutput",
+          "when": "solidcam-gppl.previewRunning && (editorLangId == gppl || editorLangId == gpp)"
+        },
+        {
+          "command": "solidcam-gppl.stopLivePreview",
+          "when": "solidcam-gppl.previewRunning"
+        },
         {
           "command": "solidcam-gppl.reopenWindows1251",
           "when": "resourceScheme == file && (editorLangId == gppl || editorLangId == gpp)"
@@ -478,6 +549,14 @@
         {
           "command": "solidcam-gppl.refreshProjectExplorer",
           "when": "solidcam-gppl.workspaceReady"
+        },
+        {
+          "command": "solidcam-gppl.showProcedureGraph",
+          "when": "editorLangId == gppl && resourceScheme == file && isWorkspaceTrusted"
+        },
+        {
+          "command": "solidcam-gppl.showPostGraph",
+          "when": "editorLangId == gppl && resourceScheme == file && isWorkspaceTrusted"
         }
       ],
       "editor/context": [
@@ -485,9 +564,31 @@
           "command": "solidcam-gppl.synchronizeDocumentation",
           "when": "resourceScheme == file && (editorLangId == gppl || editorLangId == gpp)",
           "group": "1_modification@20"
+        },
+        {
+          "command": "solidcam-gppl.showProcedureGraph",
+          "when": "editorLangId == gppl && resourceScheme == file && isWorkspaceTrusted",
+          "group": "navigation@8"
+        },
+        {
+          "command": "solidcam-gppl.showPostGraph",
+          "when": "editorLangId == gppl && resourceScheme == file && isWorkspaceTrusted",
+          "group": "navigation@9"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "solidcam-gppl.captureTrace",
+          "when": "solidcam-gppl.previewAvailable && solidcam-gppl.workspaceReady && isWorkspaceTrusted && resourceScheme == file && (resourceLangId == gppl || resourceLangId == gpp)",
+          "group": "navigation@10"
         }
       ],
       "view/title": [
+        {
+          "command": "solidcam-gppl.captureTrace",
+          "when": "view == solidcam-gppl.projectExplorer && solidcam-gppl.previewAvailable && solidcam-gppl.workspaceReady && isWorkspaceTrusted",
+          "group": "navigation@1"
+        },
         {
           "command": "solidcam-gppl.refreshProjectExplorer",
           "when": "view == solidcam-gppl.projectExplorer",
@@ -547,6 +648,6 @@
     ]
   },
   "dependencies": {
-    "vscode-languageclient": "^9.0.1"
+    "vscode-languageclient": "12.0.0"
   }
 }

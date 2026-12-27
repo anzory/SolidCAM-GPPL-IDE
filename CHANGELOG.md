@@ -2,6 +2,31 @@
 
 ## [Unreleased]
 
+## [2.3.0] — 2026-12-27
+
+### Changed
+
+- **Code navigation and diagnostics become available sooner after opening a GPPL file.** The new language server starts as a native Windows x64 application. It also reduces the extension download size.
+- **Keep exploring calls as you edit.** The procedure graph and the editor use the same project index, including unsaved changes in included files.
+
+## [2.2.0] — 2026-12-27
+
+### Added
+
+- **GPPL IDE: Configure AI Agent** opens a local introduction in Community. Hide the **AI PRO** indicator with `gppl.ai.showStatusBar`. Agent connections require PRO.
+- **Explore calls across a postprocessor.** In a trusted local folder, right-click a procedure and choose **GPPL IDE: Show Procedure Call Graph**. Follow callers and callees, jump to a declaration or choose a specific call site. **GPPL IDE: Show Post Call Graph** opens the whole post, including nested `inc` files.
+- Use **Back** and **Forward** in the graph to revisit earlier views. The same buttons work in exported HTML.
+- The graph updates after a short pause, including unsaved edits. Use `gppl.callGraph.autoUpdate` to control refresh and `gppl.callGraph.followCursor` to follow the cursor. Export to interactive HTML or Graphviz DOT when you want a snapshot.
+
+### Changed
+
+- Extension commands now share the **GPPL IDE** category in the Command Palette.
+
+### Fixed
+
+- **Include names can contain dots.** For example, Ctrl+Click on `inc "probe.cycles"` now opens `probe.cycles.gpp`.
+- **Drilling cycle names from the active VMID** are recognized when compared directly with `drill_type` for equality or inequality. Misspelled names still produce a diagnostic.
+
 ## [2.1.1] — 2026-12-25
 
 ### Fixed
