@@ -1,5 +1,6 @@
 {
   "Procedure": {
+    "scope": "gppl,gpp",
     "prefix": ["procedure", "proc"],
     "body": [
       "@${1:name}",
@@ -9,6 +10,7 @@
     "description": "Procedure declaration"
   },
   "Region": {
+    "scope": "gppl,gpp",
     "prefix": ["region", "#region"],
     "body": [
       ";#region ${1:name}",
@@ -18,6 +20,7 @@
     "description": "Foldable region block"
   },
   "If-Endif": {
+    "scope": "gppl,gpp",
     "prefix": ["if", "ife"],
     "body": [
       "if ${1:condition} then",
@@ -27,6 +30,7 @@
     "description": "if ... endif"
   },
   "If-Else-Endif": {
+    "scope": "gppl,gpp",
     "prefix": ["ifelse", "ifel"],
     "body": [
       "if ${1:condition} then",
@@ -38,6 +42,7 @@
     "description": "if ... else ... endif"
   },
   "While-Endw": {
+    "scope": "gppl,gpp",
     "prefix": ["while", "wh"],
     "body": [
       "while ${1:condition}",
@@ -47,11 +52,13 @@
     "description": "while ... endw"
   },
   "Call": {
+    "scope": "gppl,gpp",
     "prefix": ["call"],
     "body": ["call @${1:procedure_name}"],
     "description": "Call a procedure"
   },
   "Codegen block": {
+    "scope": "gppl,gpp",
     "prefix": ["cg", "codegen"],
     "body": ["{ nl, ${1:'text'} }$0"],
     "description": "Code-generation block { nl, ... }"

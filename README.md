@@ -13,7 +13,13 @@ Write and maintain GPPL postprocessors for **SolidCAM and InventorCAM** in Visua
 
 **Which moves will a change to `@emit_position` affect?** In this example, both rapid and linear moves use it. Place the cursor inside a procedure and run **GPPL IDE: Show Procedure Call Graph** to explore its callers and callees.
 
-## What’s new in Community 2.3.0
+## What’s new in Community 2.3.1
+
+If you use the SolidCAM GPP Debugger, keep your files in **GPP** mode. In a trusted local folder you can open both call graphs without switching to **GPPL**. Both modes also support the seven GPPL snippets and `;;;` documentation templates.
+
+The call graph follows your VS Code language (English, Russian or German). In an exported HTML graph you can switch languages while keeping your selection, zoom and filters.
+
+## Performance in Community 2.3.0
 
 GPPL IDE now runs its own native Windows x64 language server. The server starts faster, and the extension download is smaller. You don’t need to install .NET separately.
 

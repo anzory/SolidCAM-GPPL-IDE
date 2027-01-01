@@ -2,7 +2,7 @@
   "name": "vscode-gppl-ide",
   "displayName": "%displayName%",
   "description": "%description%",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "publisher": "anzory",
   "author": {
     "name": "Andrey Zorin"
@@ -99,7 +99,6 @@
     ],
     "snippets": [
       {
-        "language": "gppl",
         "path": "./snippets/gppl.code-snippets"
       }
     ],
@@ -458,6 +457,11 @@
         "enablement": "resourceScheme == file && (editorLangId == gppl || editorLangId == gpp)"
       },
       {
+        "command": "solidcam-gppl.prepareFeedback",
+        "title": "%command.prepareFeedback.title%",
+        "category": "GPPL IDE"
+      },
+      {
         "command": "solidcam-gppl.openLogs",
         "title": "%command.openLogs.title%",
         "category": "GPPL IDE"
@@ -552,11 +556,11 @@
         },
         {
           "command": "solidcam-gppl.showProcedureGraph",
-          "when": "editorLangId == gppl && resourceScheme == file && isWorkspaceTrusted"
+          "when": "(editorLangId == gppl || editorLangId == gpp) && resourceScheme == file && isWorkspaceTrusted"
         },
         {
           "command": "solidcam-gppl.showPostGraph",
-          "when": "editorLangId == gppl && resourceScheme == file && isWorkspaceTrusted"
+          "when": "(editorLangId == gppl || editorLangId == gpp) && resourceScheme == file && isWorkspaceTrusted"
         }
       ],
       "editor/context": [
@@ -567,12 +571,12 @@
         },
         {
           "command": "solidcam-gppl.showProcedureGraph",
-          "when": "editorLangId == gppl && resourceScheme == file && isWorkspaceTrusted",
+          "when": "(editorLangId == gppl || editorLangId == gpp) && resourceScheme == file && isWorkspaceTrusted",
           "group": "navigation@8"
         },
         {
           "command": "solidcam-gppl.showPostGraph",
-          "when": "editorLangId == gppl && resourceScheme == file && isWorkspaceTrusted",
+          "when": "(editorLangId == gppl || editorLangId == gpp) && resourceScheme == file && isWorkspaceTrusted",
           "group": "navigation@9"
         }
       ],

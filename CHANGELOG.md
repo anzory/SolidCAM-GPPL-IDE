@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+## [2.3.1] — 2027-01-01
+
+### Added
+
+- **Call graphs follow your VS Code language** in English, Russian and German. Switch languages in an exported HTML graph without losing your place, zoom or search filters.
+
+### Fixed
+
+- Both call graph commands now work in SolidCAM's GPP language mode as well as GPPL. Open a local `.gpp` file in a single trusted folder.
+- In SolidCAM's GPP mode, type `;;;` above a procedure to insert its documentation template. Press Enter to continue the comment. All seven GPPL snippets are also available in this mode.
+
 ## [2.3.0] — 2026-12-27
 
 ### Changed
