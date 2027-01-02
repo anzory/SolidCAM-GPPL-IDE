@@ -59,7 +59,7 @@ The individual license texts are provided at the end of this document.
 - **License:** BSD-3-Clause
 - **Home:** <https://github.com/antlr/antlr4>
 - **Package:** `Antlr4.Runtime.Standard` 4.13.1
-- **Integration:** The parser is supplied by the private `SolidCAM.GPPL.Language` package (1.3.0-preview.7.1 for Native AOT, 1.3.0-preview.7 for managed builds). PRO also includes `SolidCAM.GPPL.Interpreter` 1.3.0-preview.7.
+- **Integration:** The parser is supplied by the private `SolidCAM.GPPL.Language` package 1.3.0-preview.14 for both Native AOT and managed builds. PRO also includes `SolidCAM.GPPL.Interpreter` 1.3.0-preview.14.
 - **Authors:** Eric Vergnaud, Terence Parr, Sam Harwell
 
 ### Microsoft .NET Runtime & Extensions (MIT)

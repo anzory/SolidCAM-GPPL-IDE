@@ -13,7 +13,11 @@ Write and maintain GPPL postprocessors for **SolidCAM and InventorCAM** in Visua
 
 **Which moves will a change to `@emit_position` affect?** In this example, both rapid and linear moves use it. Place the cursor inside a procedure and run **GPPL IDE: Show Procedure Call Graph** to explore its callers and callees.
 
-## What’s new in Community 2.3.1
+## What’s new in Community 2.3.2
+
+The editor recognizes 14 more SolidCAM constants, including `T_CENTER`, `T_TANGENT` and `TOOL_TURN_CONTOUR`. You can use them in comparisons without false unknown-name errors. Hover over a constant for its description in English, Russian or German.
+
+## Call graphs in Community 2.3.1
 
 If you use the SolidCAM GPP Debugger, keep your files in **GPP** mode. In a trusted local folder you can open both call graphs without switching to **GPPL**. Both modes also support the seven GPPL snippets and `;;;` documentation templates.
 

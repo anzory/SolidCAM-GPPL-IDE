@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [2.3.2] — 2027-01-02
+
+### Fixed
+
+- The editor now recognizes 14 additional SolidCAM constants for tool types, tool reference points and machining parameters. Comparisons using names such as `T_CENTER` and `TOOL_TURN_CONTOUR` no longer trigger false GPPL2007 errors. Descriptions are available in English, Russian and German.
+- The security policy bundled with the extension now lists the supported 2.3.x series.
+
 ## [2.3.1] — 2027-01-01
 
 ### Added
